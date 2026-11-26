@@ -1,19 +1,12 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import NewsletterSignup from './NewsletterSignup';
 import './Footer.css';
 
 export default function Footer() {
-  const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
-
-  useEffect(() => {
-    document.body.style.overflow = isOrderModalOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isOrderModalOpen]);
+  const orderDialog = useRef<HTMLDialogElement>(null);
 
   return (
     <footer className="footer-wrapper">
@@ -33,7 +26,7 @@ export default function Footer() {
           <p className="footer-tagline-main">Experience Brazil in Every Bowl</p>
           
           <div className="footer-actions">
-            <button suppressHydrationWarning onClick={() => setIsOrderModalOpen(true)} className="footer-btn footer-btn-primary" style={{ border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: '1rem' }}>Order Now ➔</button>
+            <button suppressHydrationWarning onClick={() => orderDialog.current?.showModal()} className="footer-btn footer-btn-primary" style={{ border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: '1rem' }}>Order Now ➔</button>
             <Link href="/locations" className="footer-btn footer-btn-secondary">Find Us ➔</Link>
           </div>
         </div>
@@ -114,13 +107,12 @@ export default function Footer() {
       </div>
       
       {/* Order Modal */}
-      {isOrderModalOpen && (
-        <div className="order-modal-overlay" onClick={() => setIsOrderModalOpen(false)}>
+      <dialog ref={orderDialog} aria-labelledby="order-title" className="order-modal-overlay" onClick={e => { if (e.target === e.currentTarget) orderDialog.current?.close(); }}>
           <div className="order-modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="order-modal-close" onClick={() => setIsOrderModalOpen(false)}>✕</button>
-            <h2 className="order-modal-title">How would you like to order?</h2>
+            <button className="order-modal-close" aria-label="Close order options" onClick={() => orderDialog.current?.close()}>✕</button>
+            <h2 id="order-title" className="order-modal-title">How would you like to order?</h2>
             <div className="order-modal-options">
-              <a href="tel:0695100504" className="order-modal-btn phone-btn">
+              <a href="tel:+355695100504" className="order-modal-btn phone-btn">
                 <span className="icon">📞</span>
                 Call: 069 510 0504
               </a>
@@ -130,8 +122,7 @@ export default function Footer() {
               </a>
             </div>
           </div>
-        </div>
-      )}
+        </dialog>
     </footer>
   );
 }

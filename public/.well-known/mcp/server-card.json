@@ -1,0 +1,58 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "serverInfo": {
+    "name": "theacaiclub-al",
+    "title": "The Açaí Club",
+    "version": "1.0.0"
+  },
+  "name": "al.theacaiclub/mcp",
+  "title": "The Açaí Club",
+  "description": "Read-only MCP server for The Açaí Club in Albania: menu items and prices in Albanian Lek (ALL), store locations and hours, FAQs, sourcing, and journal articles.",
+  "version": "1.0.0",
+  "websiteUrl": "https://theacaiclub.al/",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://theacaiclub.al/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://theacaiclub.al/mcp",
+      "supportedProtocolVersions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26"
+      ]
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_menu",
+      "description": "Retrieve The Açaí Club menu items (açaí cups, smoothies, create-your-own bases, and toppings) with prices in Albanian Lek (ALL)."
+    },
+    {
+      "name": "get_locations",
+      "description": "Retrieve all The Açaí Club store locations across Albania (Tirana, Durrës, Palasë, Ksamil) with addresses, hours, phone numbers, and map links."
+    },
+    {
+      "name": "search_faq",
+      "description": "Search frequently asked questions about authentic Brazilian açaí sourcing, nutrition, allergens, pricing, and ordering."
+    },
+    {
+      "name": "get_articles",
+      "description": "List or retrieve articles from The Açaí Journal blog on sourcing, nutrition, and pricing."
+    }
+  ]
+}

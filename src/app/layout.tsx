@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import { connection } from 'next/server'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import LocalBusinessJsonLd from '@/components/LocalBusinessJsonLd'
+import WebMcpProvider from '@/components/WebMcpProvider'
 import { siteConfig } from '@/lib/seo'
 
 const googleSans = localFont({
@@ -28,6 +30,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
+  interactiveWidget: 'resizes-content',
+  themeColor: '#655A7C',
 }
 
 export const metadata: Metadata = {
@@ -96,20 +100,26 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  await connection()
   return (
     <html lang="en" className={googleSans.variable}>
       <head>
+        <meta name="is-agentic-site-type" content="business" />
+        <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+        <link rel="alternate" type="text/markdown" title="Markdown" href="/index.md" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- This App Router root layout serves every page. */}
         <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet" />
         <LocalBusinessJsonLd />
       </head>
       <body>
+        <WebMcpProvider />
         <Navbar />
         {children}
         <Footer />

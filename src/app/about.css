@@ -27,7 +27,7 @@
 }
 
 .about-section:first-of-type {
-  padding-top: 34vh;
+  padding-top: max(var(--header-clearance), 34vh);
 }
 
 
@@ -88,7 +88,7 @@
   }
 
   .about-section:first-of-type {
-    padding-top: 18vh;
+    padding-top: max(var(--header-clearance), 18vh);
   }
   
   .about-visual-content {

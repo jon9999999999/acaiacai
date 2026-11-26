@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 export default function NewsletterSignup() {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'done'>('idle');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle');
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -13,29 +13,31 @@ export default function NewsletterSignup() {
     setStatus('submitting');
 
     try {
-      await fetch('https://formsubmit.co/ajax/theacaiclub.info@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/theacaiclub.info@gmail.com', {
         method: 'POST',
-        headers: { 'Accept': 'application/json' },
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
           _subject: 'New Newsletter Signup',
           email,
         }),
       });
-    } catch (error) {
-      console.error('Newsletter signup error:', error);
+      const result = await response.json();
+      if (!response.ok || String(result.success) !== 'true') throw new Error('Signup failed');
+      setStatus('done');
+      setEmail('');
+    } catch {
+      setStatus('error');
     }
-
-    setStatus('done');
-    setEmail('');
   };
 
   if (status === 'done') {
     return (
-      <p className="newsletter-success">You&apos;re on the list — thanks for signing up.</p>
+      <p role="status" className="newsletter-success">You&apos;re on the list — thanks for signing up.</p>
     );
   }
 
   return (
+    <>
     <form className="newsletter-form" onSubmit={handleSubmit}>
       <input
         type="email"
@@ -52,5 +54,7 @@ export default function NewsletterSignup() {
         {status === 'submitting' ? 'Joining…' : 'Join'}
       </button>
     </form>
+    {status === 'error' && <p role="alert">Signup failed. Please try again.</p>}
+    </>
   );
 }

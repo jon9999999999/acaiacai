@@ -30,7 +30,7 @@ for (const file of allPublicFiles) {
   try {
     execSync(`findstr /S /M /C:"${searchName}" src\\*.*`);
     usedFiles.push(relPath);
-  } catch (e) {
+  } catch {
     unusedFiles.push(relPath);
   }
 }

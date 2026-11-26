@@ -2,22 +2,28 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Map, { Marker, NavigationControl, Popup } from 'react-map-gl/mapbox';
+import type { MapRef, MapEvent } from 'react-map-gl/mapbox';
+import type { StoreLocation } from '@/lib/locations-data';
+import Image from 'next/image';
 import 'mapbox-gl/dist/mapbox-gl.css';
 
 // Using the token from the .env file
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
-export default function MapboxMap({ locations, activeLocationId, onLocationSelect }: any) {
-  const mapRef = useRef<any>(null);
+export default function MapboxMap({ locations, activeLocationId, onLocationSelect }: { locations: StoreLocation[]; activeLocationId: number; onLocationSelect: (id: number) => void }) {
+  const mapRef = useRef<MapRef>(null);
+  const flagship = locations[0];
+  const active = locations.find(location => location.id === activeLocationId) || flagship;
+  const [failed, setFailed] = useState(false);
   const [viewState, setViewState] = useState({
-    longitude: 19.818200,
-    latitude: 41.3166888,
+    longitude: active.lng,
+    latitude: active.lat,
     zoom: 16
   });
   const [clickCount, setClickCount] = useState(0);
 
   useEffect(() => {
-    const activeLoc = locations.find((l: any) => l.id === activeLocationId);
+    const activeLoc = locations.find((l) => l.id === activeLocationId);
     if (activeLoc && activeLoc.lat && activeLoc.lng) {
       mapRef.current?.flyTo({
         center: [activeLoc.lng, activeLoc.lat],
@@ -27,11 +33,11 @@ export default function MapboxMap({ locations, activeLocationId, onLocationSelec
     }
   }, [activeLocationId, locations]);
 
-  const onMapLoad = (evt: any) => {
+  const onMapLoad = (evt: MapEvent) => {
     const map = evt.target;
     const style = map.getStyle();
     if (style && style.layers) {
-      style.layers.forEach((layer: any) => {
+      style.layers.forEach((layer) => {
         // Hide Points of Interest (businesses, shops) and transit, but keep city/place names
         if (layer.type === 'symbol' && (layer.id.includes('poi') || layer.id.includes('transit'))) {
           map.setLayoutProperty(layer.id, 'visibility', 'none');
@@ -40,22 +46,30 @@ export default function MapboxMap({ locations, activeLocationId, onLocationSelec
     }
   };
 
+  if (!MAPBOX_TOKEN || failed) {
+    return <div className="map-fallback"><a className="btn" href={active.mapLink} target="_blank" rel="noopener noreferrer">View {active.name} on Google Maps ↗</a></div>;
+  }
+
   return (
     <Map
       ref={mapRef}
       {...viewState}
-      onMove={(evt: any) => setViewState(evt.viewState)}
+      onMove={(evt) => setViewState(evt.viewState)}
       onLoad={onMapLoad}
+      cooperativeGestures
+      onError={({ error }) => {
+        if (!mapRef.current?.isStyleLoaded() || /access token|webgl/i.test(error.message)) setFailed(true);
+      }}
       mapStyle="mapbox://styles/mapbox/outdoors-v12"
       mapboxAccessToken={MAPBOX_TOKEN}
       style={{ width: '100%', height: '100%' }}
     >
       <NavigationControl position="top-right" />
 
-      {clickCount === 2 && (
+      {clickCount === 2 && active.id === flagship.id && (
         <Popup
-          longitude={19.818200}
-          latitude={41.3166888}
+          longitude={flagship.lng}
+          latitude={flagship.lat}
           offset={40}
           onClose={() => setClickCount(1)}
           closeOnClick={false}
@@ -273,25 +287,17 @@ export default function MapboxMap({ locations, activeLocationId, onLocationSelec
         </Popup>
       )}
 
-      <Marker
-        longitude={19.818200}
-        latitude={41.3166888}
-        anchor="center"
-        onClick={(e) => {
-          e.originalEvent.stopPropagation();
-          if (clickCount === 0) {
-            mapRef.current?.flyTo({
-              center: [19.818200, 41.3166888],
-              zoom: 19,
-              duration: 1200
-            });
+      {locations.map(location => (
+      <Marker key={location.id} longitude={location.lng} latitude={location.lat} anchor="center">
+        <button type="button" aria-label={location.name} onClick={() => {
+          onLocationSelect(location.id);
+          if (location.id === flagship.id && active.id === flagship.id && clickCount === 0) {
+            mapRef.current?.flyTo({ center: [flagship.lng, flagship.lat], zoom: 19, duration: 1200 });
             setClickCount(1);
           } else {
-            setClickCount(2);
+            setClickCount(location.id === flagship.id ? 2 : 0);
           }
-        }}
-      >
-        <div style={{
+        }} style={{
           width: '70px',
           height: '70px',
           borderRadius: '50%',
@@ -310,9 +316,9 @@ export default function MapboxMap({ locations, activeLocationId, onLocationSelec
           onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.1)')}
           onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
         >
-          <img src="/logo-highres.png" alt="The Açaí Club" style={{ width: '50px', height: 'auto', objectFit: 'contain', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.5))' }} />
-        </div>
-      </Marker>
+          <Image width={50} height={50} src="/logo-highres.png" alt="The Açaí Club" style={{ width: '50px', height: 'auto', objectFit: 'contain', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.5))' }} />
+        </button>
+      </Marker>))}
     </Map>
   );
 }

@@ -10,13 +10,13 @@
 .menu-page {
   background: var(--color-dolphin) !important;
   padding-bottom: 20vh;
-  width: 100vw;
+  width: 100%;
   overflow-x: hidden;
 }
 
 /* Sections Containers */
 .menu-section-container {
-  width: 100vw;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -25,7 +25,7 @@
 
 /* Offsets the fixed navigation bar seamlessly for the first section */
 .menu-section-container:first-of-type {
-  padding-top: 34vh;
+  padding-top: max(var(--header-clearance), 34vh);
 }
 
 /* Luxury Section Titles using signature Archivo Black font */
@@ -49,11 +49,12 @@
   flex-direction: row;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none; /* Hide scrollbar Firefox */
   -ms-overflow-style: none; /* Hide scrollbar IE/Edge */
   -webkit-overflow-scrolling: touch; /* Momentum scrolling on iOS Safari */
-  width: 100vw;
+  width: 100%;
   padding: 3rem 10vw 6rem 10vw; /* Glides beautifully from edge to edge */
   gap: 3.5vw; /* Perfectly balanced horizontal gap for larger cards */
 }
@@ -111,8 +112,15 @@
 }
 
 /* Dynamic interaction on hover - Spring lift with elegant tilt */
-.menu-item-minimal:hover .image-minimal {
-  transform: scale(1.04) translateY(-14px) rotate(2.5deg) !important;
+@media (hover: hover) and (pointer: fine) {
+  .menu-item-minimal:hover .image-minimal {
+    transform: scale(1.04) translateY(-14px) rotate(2.5deg) !important;
+  }
+
+  .menu-item-minimal:hover .item-description-minimal {
+    color: var(--color-linen);
+    opacity: 0.95;
+  }
 }
 
 /* Info Text Area */
@@ -165,116 +173,11 @@
   text-align: center;
 }
 
-/* Glow description slightly on hover */
-.menu-item-minimal:hover .item-description-minimal {
-  color: var(--color-linen);
-  opacity: 0.95;
-}
-
-/* Responsiveness adjustments for swipe widths */
-@media (max-width: 1100px) {
-  .menu-grid-minimal {
-    padding: 2rem 8vw 5rem 8vw;
-    gap: 4vw;
-  }
-
-  .menu-item-minimal {
-    width: min(46vw, 480px); /* Adjusts slightly for mid-sized viewport width */
-  }
-
-  .image-minimal {
-    max-width: none !important;
-  }
-
-  .item-title-minimal {
-    font-size: 1.6rem;
-  }
-}
-
-@media (max-width: 900px) {
-  .menu-section-container {
-    padding-top: 8vh;
-  }
-
-  .menu-section-container:first-of-type {
-    padding-top: 18vh;
-  }
-
-  .section-title-minimal {
-    font-size: 2.4rem;
-    letter-spacing: 0.05em;
-    margin-bottom: 2rem;
-  }
-
-  .menu-grid-minimal {
-    padding: 2rem 5vw 4rem 5vw;
-    gap: 4vw;
-  }
-
-  .menu-item-minimal {
-    width: min(47vw, 430px); /* Keeps exactly 2 items on screen on tablet viewports */
-  }
-
-  .image-minimal {
-    max-width: none !important;
-  }
-
-  .item-title-minimal {
-    font-size: 1.45rem;
-  }
-
-  .item-description-minimal {
-    font-size: 0.95rem;
-    max-width: 320px;
-  }
-
-  .item-price-minimal {
-    font-size: 1.15rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .menu-grid-minimal {
-    padding: 2rem calc(50vw - min(42.5vw, 180px)) 4rem calc(50vw - min(42.5vw, 180px));
-    gap: 4vw;
-  }
-
-  .menu-item-minimal {
-    width: min(85vw, 360px);
-    scroll-snap-align: center;
-  }
-
-  .image-wrapper-minimal {
-    height: clamp(200px, 55vw, 320px);
-    margin-bottom: 1.2rem;
-  }
-
-  .image-minimal {
-    max-width: none !important;
-  }
-
-  .section-title-minimal {
-    font-size: 2.2rem;
-  }
-
-  .item-title-minimal {
-    font-size: 1.35rem;
-  }
-
-  .item-description-minimal {
-    font-size: 0.8rem;
-  }
-
-  .item-price-minimal {
-    font-size: 1.1rem;
-  }
-}
-
 /* Toppings Section */
 .toppings-section {
   padding-top: 8vh;
   padding-bottom: 12vh;
-  width: 100vw;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -365,4 +268,10 @@
   .topping-name, .topping-price {
     font-size: 1rem;
   }
+}
+@media (max-width: 600px) {
+  .menu-section-container:first-of-type { padding-top: calc(6rem + env(safe-area-inset-top)); }
+  .menu-grid-minimal { padding: 1rem 6vw 3rem; scroll-padding-inline: 6vw; }
+  .menu-item-minimal { width: 80vw; }
+  .info-minimal { padding-inline: 0.5rem; }
 }

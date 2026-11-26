@@ -1,6 +1,6 @@
 /* Locations Page */
 .locations-page {
-  padding-top: 25vh;
+  padding-top: max(var(--header-clearance), 25vh);
   /* slightly less top padding so the map is prominent */
   min-height: 100vh;
   min-height: 100dvh;
@@ -10,7 +10,7 @@
 
 @media (max-width: 900px) {
   .locations-page {
-    padding-top: 15vh;
+    padding-top: max(var(--header-clearance), 15vh);
   }
 }
 
@@ -37,13 +37,11 @@
   /* Mapbox needs position relative on parent */
 }
 
-/* Hide Mapbox logo and attribution */
-.mapboxgl-ctrl-logo,
-.mapboxgl-ctrl-attrib {
-  display: none !important;
-}
+.mapbox-container:has(.map-fallback) { height: auto; }
+.map-fallback { padding: 1.5rem; text-align: center; }
+.location-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.location-heading button { min-height: 44px; background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 
-/* Custom Navigation Controls (No background) */
 .mapboxgl-ctrl-group {
   background: transparent !important;
   box-shadow: none !important;
@@ -104,9 +102,15 @@
   flex-direction: column;
 }
 
-.location-card:hover {
-  background: rgba(255, 255, 255, 0.05);
-  transform: translateY(-5px);
+@media (hover: hover) and (pointer: fine) {
+  .location-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-5px);
+  }
+}
+
+.location-card:active {
+  transform: scale(0.99);
 }
 
 .location-card.active {
@@ -120,9 +124,18 @@
   }
 }
 
+.home-mapbox-container {
+  height: 460px;
+}
+
 @media (max-width: 600px) {
   .mapbox-container {
-    height: min(60vh, 420px);
+    height: clamp(280px, 50svh, 380px);
+  }
+
+  .mapboxgl-ctrl-group button {
+    width: 40px !important;
+    height: 40px !important;
   }
 }
 

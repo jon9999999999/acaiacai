@@ -110,54 +110,63 @@ export default function CommunityPage() {
   useEffect(() => {
     document.body.classList.add('community-page-body');
 
-    // Premium motion design entrance
-    gsap.fromTo('.community-header-section', 
-      { 
-        y: -50, 
-        opacity: 0 
-      }, 
-      { 
-        y: 0, 
-        opacity: 1, 
-        duration: 1.4, 
-        ease: 'power3.out' 
-      }
-    );
+    const motion = gsap.matchMedia();
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      // Premium motion design entrance
+      gsap.fromTo('.community-header-section',
+        {
+          y: -50,
+          opacity: 0
+        },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1.4,
+          ease: 'power3.out'
+        }
+      );
 
-    gsap.fromTo('.gallery-slot-card', 
-      { 
-        scale: 0.9, 
-        opacity: 0,
-        y: 30
-      }, 
-      { 
-        scale: 1, 
-        opacity: 1, 
-        y: 0,
-        duration: 1.2, 
-        stagger: 0.1, 
-        ease: 'power4.out',
-        delay: 0.2
-      }
-    );
+      gsap.fromTo('.gallery-slot-card',
+        {
+          scale: 0.9,
+          opacity: 0,
+          y: 30
+        },
+        {
+          scale: 1,
+          opacity: 1,
+          y: 0,
+          duration: 1.2,
+          stagger: 0.1,
+          ease: 'power4.out',
+          delay: 0.2
+        }
+      );
 
-    return () => document.body.classList.remove('community-page-body');
+    });
+    return () => {
+      motion.revert();
+      document.body.classList.remove('community-page-body');
+    };
   }, []);
 
   return (
-    <div className="community-page" style={{ paddingTop: '14vh' }}>
+    <div className="community-page" style={{ paddingTop: 'max(var(--header-clearance), 14vh)' }}>
       <div className="community-header-section" style={{ paddingBottom: '3vh', textAlign: 'center' }}>
         <h1 className="community-title" style={{ fontSize: 'clamp(2rem, 6vw, 3.5rem)', marginTop: 0, marginBottom: 0 }}>COMMUNITY GALLERY</h1>
-        <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem', marginTop: '0.6rem' }}>
-          Real bowls, real moments, shared by the community — tag us to be featured.
+        <p style={{ color: 'var(--color-text-muted)', fontSize: '1.1rem', marginTop: '0.6rem', maxWidth: '680px', marginInline: 'auto', lineHeight: 1.6 }}>
+          Real bowls, real moments, shared by the community across Tirana, Durrës, Palasë, and Ksamil — tag @theacaiclub.al to be featured.
+        </p>
+        <p style={{ color: 'var(--color-text-muted)', fontSize: '0.98rem', marginTop: '0.8rem', maxWidth: '720px', marginInline: 'auto', lineHeight: 1.65 }}>
+          From morning post-workout bowls at our Rruga Lidhja e Prizrenit flagship in Tirana to sunset smoothies along the Albanian Riviera, every cup is blended cold from authentic Brazilian Amazonian açaí pulp and topped daily with fresh fruit, house-made granola, and nut creams.
         </p>
       </div>
 
       <div className="community-gallery-container container">
         {/* Featured Hero Video Showcase */}
         {communitySlots.filter(s => s.type === 'video').map(videoSlot => (
-          <div 
-            key={videoSlot.id} 
+          <div
+            key={videoSlot.id}
             className="gallery-slot-card"
             style={{
               width: '100%',
@@ -169,7 +178,7 @@ export default function CommunityPage() {
               border: 'none',
               boxShadow: '0 25px 60px rgba(0, 0, 0, 0.4)',
               aspectRatio: '16 / 9',
-              minHeight: '400px',
+              minHeight: 'min(400px, 48vw)',
               maxHeight: '75vh',
               position: 'relative'
             }}
@@ -179,7 +188,7 @@ export default function CommunityPage() {
               muted
               loop
               playsInline
-              preload="auto"
+              preload="metadata"
               style={{
                 width: '100%',
                 height: '100%',
@@ -198,8 +207,8 @@ export default function CommunityPage() {
         {/* Images Masonry Grid Below */}
         <div className="community-masonry-grid" style={{ alignItems: 'start' }}>
           {communitySlots.filter(s => s.type !== 'video').map(slot => (
-            <div 
-              key={slot.id} 
+            <div
+              key={slot.id}
               className="gallery-slot-card slot-vertical"
               style={{ background: 'transparent', border: 'none', boxShadow: 'none', overflow: 'hidden' }}
             >
@@ -222,10 +231,10 @@ export default function CommunityPage() {
       </div>
 
       <div className="community-ugc-cta container">
-        <a 
-          href="https://www.instagram.com/theacaiclub.al/" 
-          target="_blank" 
-          rel="noopener noreferrer" 
+        <a
+          href="https://www.instagram.com/theacaiclub.al/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="tag"
           style={{ textDecoration: 'none' }}
         >

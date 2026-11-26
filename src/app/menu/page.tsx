@@ -10,42 +10,48 @@ export default function MenuPage() {
   useEffect(() => {
     document.body.classList.add('menu-page-body');
 
-    // Motion Design: Section Title Entrance
-    gsap.fromTo('.section-title-minimal',
-      {
-        y: -60,
-        opacity: 0,
-        scale: 0.95
-      },
-      {
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        duration: 1.4,
-        ease: 'power3.out',
-        stagger: 0.3
-      }
-    );
+    const motion = gsap.matchMedia();
+    motion.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+      // Motion Design: Section Title Entrance
+      gsap.fromTo('.section-title-minimal',
+        {
+          y: -60,
+          opacity: 0,
+          scale: 0.95
+        },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 1.4,
+          ease: 'power3.out',
+          stagger: 0.3
+        }
+      );
 
-    // Motion Design: Staggered Stencil Entrance of the Cups
-    gsap.fromTo('.menu-item-minimal',
-      {
-        x: 250,
-        opacity: 0,
-        rotate: 12
-      },
-      {
-        x: 0,
-        opacity: 1,
-        rotate: 0,
-        duration: 1.6,
-        stagger: 0.15,
-        ease: 'power4.out',
-        delay: 0.25
-      }
-    );
+      // Motion Design: Staggered Stencil Entrance of the Cups
+      gsap.fromTo('.menu-item-minimal',
+        {
+          x: 250,
+          opacity: 0,
+          rotate: 12
+        },
+        {
+          x: 0,
+          opacity: 1,
+          rotate: 0,
+          duration: 1.6,
+          stagger: 0.15,
+          ease: 'power4.out',
+          delay: 0.25
+        }
+      );
 
-    return () => document.body.classList.remove('menu-page-body');
+    });
+    return () => {
+      motion.revert();
+      document.body.classList.remove('menu-page-body');
+    };
   }, []);
 
   return (
@@ -55,7 +61,7 @@ export default function MenuPage() {
 
       {/* Section 1: Açaí Cups */}
       <section className="menu-section-container">
-        <h2 className="section-title-minimal">ACAÍ CUPS</h2>
+        <h2 className="section-title-minimal">AÇAÍ CUPS</h2>
         <div className="menu-grid-minimal">
           {acaiCups.map(item => (
             <div key={item.id} className="menu-item-minimal">

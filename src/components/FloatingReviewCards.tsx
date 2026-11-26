@@ -21,13 +21,13 @@ export default function FloatingReviewCards({ reviews }: { reviews: Review[] }) 
           const absOffset = Math.abs(offset);
           
           // Unique radial fan & depth-of-field effect
-          let translateX = offset * 280; // Distance between cards
-          let translateY = Math.pow(absOffset, 1.5) * 40; // Parabolic curve downwards
-          let rotateZ = offset * 6; // Fan out rotation
-          let scale = offset === 0 ? 1 : 0.85 - absOffset * 0.05;
-          let zIndex = 100 - absOffset * 10;
-          let opacity = offset === 0 ? 1 : Math.max(0.3, 0.7 - absOffset * 0.15);
-          let blur = offset === 0 ? 0 : absOffset * 3; // Depth of field
+          const translateX = offset * 280; // Distance between cards
+          const translateY = Math.pow(absOffset, 1.5) * 40; // Parabolic curve downwards
+          const rotateZ = offset * 6; // Fan out rotation
+          const scale = offset === 0 ? 1 : 0.85 - absOffset * 0.05;
+          const zIndex = 100 - absOffset * 10;
+          const opacity = offset === 0 ? 1 : Math.max(0.3, 0.7 - absOffset * 0.15);
+          const blur = offset === 0 ? 0 : absOffset * 3; // Depth of field
           
           return (
             <div
@@ -39,6 +39,8 @@ export default function FloatingReviewCards({ reviews }: { reviews: Review[] }) 
                 opacity,
                 filter: `blur(${blur}px)`,
               }}
+              tabIndex={0}
+              onFocus={() => setActiveIndex(index)}
               onClick={() => setActiveIndex(index)}
             >
               <div className="quote-icon">“</div>

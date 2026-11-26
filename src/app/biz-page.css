@@ -2,7 +2,7 @@
   background: var(--color-bg);
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 20vh 0 12vh;
+  padding: max(var(--header-clearance), 20vh) 0 12vh;
 }
 
 .biz-hero {

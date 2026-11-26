@@ -146,7 +146,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     justify-content: flex-start;
-    padding: 2rem 50vw 2rem 2rem;
+    padding: 2rem 1rem;
     height: auto;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
@@ -168,7 +168,8 @@
     flex-shrink: 0;
     scroll-snap-align: center;
     opacity: 1 !important;
-    width: 320px;
+    width: min(320px, calc(100vw - 4rem));
+    padding: 2rem 1.5rem;
     min-height: 380px;
   }
   

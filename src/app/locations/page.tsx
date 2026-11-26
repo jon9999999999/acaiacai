@@ -76,13 +76,13 @@ export default function LocationsPage() {
                   padding: isActive ? '2rem' : '1.5rem 2rem', 
                   borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
                   background: isActive ? 'rgba(255, 255, 255, 0.05)' : 'transparent',
-                  borderLeft: isActive ? '4px solid var(--color-energy)' : '4px solid transparent',
+                  borderLeft: isActive ? '4px solid var(--color-amethyst)' : '4px solid transparent',
                   cursor: 'pointer',
                   transition: 'all 0.3s ease'
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: isActive ? '1rem' : '0' }}>
-                  <h3 style={{ fontSize: isActive ? '1.5rem' : '1.2rem', margin: 0, transition: 'all 0.3s ease' }}>{loc.name}</h3>
+                <div className="location-heading" style={{ marginBottom: isActive ? '1rem' : '0' }}>
+                  <h3 style={{ fontSize: isActive ? '1.5rem' : '1.2rem', margin: 0, transition: 'all 0.3s ease' }}><button type="button" aria-expanded={isActive} onClick={() => setActiveSiteId(loc.id)}>{loc.name}</button></h3>
                   {isActive && <span className="tag" style={{ fontSize: '0.75rem', padding: '0.3rem 0.85rem', margin: 0, borderRadius: '100px', fontWeight: '600' }}>{loc.tag}</span>}
                 </div>
                 

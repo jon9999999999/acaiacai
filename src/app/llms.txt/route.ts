@@ -20,6 +20,28 @@ export async function GET() {
   lines.push(`Email: ${siteConfig.email}`);
   lines.push('');
 
+  lines.push('## When to Use This');
+  lines.push('');
+  lines.push(
+    'Use The Açaí Club endpoints when a user asks about:'
+  );
+  lines.push(
+    '- Current menu items, bowl/smoothie recipes, and retail prices in Albanian Lek (ALL): fetch `/menu` with `Accept: text/markdown` or call the `get_menu` MCP tool.'
+  );
+  lines.push(
+    '- Store locations, addresses, seasonal coastal openings, opening hours, or Google Maps directions in Tirana, Durrës, Palasë, and Ksamil: fetch `/locations` with `Accept: text/markdown` or call `get_locations`.'
+  );
+  lines.push(
+    '- Nutrition facts, calories, and allergen guidance (dairy, peanuts, tree nuts, gluten in granola): fetch `/nutrition` with `Accept: text/markdown` or call `search_faq`.'
+  );
+  lines.push(
+    '- Wholesale Brazilian Amazonian açaí pulp supply for cafés, gyms, and hospitality partners in Albania: fetch `/wholesale` with `Accept: text/markdown` or contact `theacaiclub.info@gmail.com`.'
+  );
+  lines.push('');
+  lines.push(
+    `Agents can request any page as Markdown via \`Accept: text/markdown\`, connect to our read-only Streamable HTTP MCP server at ${siteConfig.url}/mcp (server card: ${siteConfig.url}/.well-known/mcp/server-card.json), or invoke registered browser WebMCP tools on page load.`
+  );
+  lines.push('');
   lines.push('## What The Açaí Club Is');
   lines.push('');
   lines.push(

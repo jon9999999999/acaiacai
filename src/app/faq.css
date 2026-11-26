@@ -2,7 +2,7 @@
   background: var(--color-bg);
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 20vh 0 12vh;
+  padding: max(var(--header-clearance), 20vh) 0 12vh;
 }
 
 .faq-hero {
@@ -144,7 +144,7 @@
 
 @media (max-width: 600px) {
   .faq-page {
-    padding-top: 15vh;
+    padding-top: max(var(--header-clearance), 15vh);
   }
 
   .faq-hero h1 {

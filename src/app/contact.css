@@ -1,6 +1,6 @@
 /* Contact Page */
 .contact-page {
-  padding-top: 34vh;
+  padding-top: max(var(--header-clearance), 34vh);
   padding-bottom: 10vh;
   min-height: 100vh;
   min-height: 100dvh;
@@ -128,73 +128,6 @@ textarea.input-field {
   transform: scaleX(1);
 }
 
-.custom-select-group {
-  cursor: pointer;
-  position: relative;
-}
-
-.custom-select-display {
-  display: flex;
-  align-items: center;
-  min-height: 1.1rem;
-  /* match other inputs */
-}
-
-.custom-select-group .input-label.active {
-  top: -1.2rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-amethyst);
-}
-
-.custom-select-arrow {
-  position: absolute;
-  right: 0;
-  top: 1rem;
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-}
-
-.custom-select-options {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  background: var(--color-dolphin);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-top: none;
-  border-radius: 0 0 16px 16px;
-  overflow: hidden;
-  z-index: 100;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-10px);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-}
-
-.custom-select-options.open {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.custom-select-option {
-  padding: 1.2rem 1.5rem;
-  color: var(--color-linen);
-  transition: background 0.2s ease, color 0.2s ease;
-  font-size: 1.1rem;
-}
-
-.custom-select-option:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--color-amethyst);
-}
-
 .success-message {
   display: flex;
   flex-direction: column;
@@ -230,8 +163,13 @@ textarea.input-field {
   }
 
   .contact-page {
-    padding-top: 18vh;
+    padding-top: max(var(--header-clearance), 18vh);
     padding-bottom: 6vh;
     min-height: auto;
   }
 }
+@media (max-width: 480px) {
+  .contact-layout { padding-inline: 0; }
+  .contact-form-container { padding: 2rem 1.25rem; }
+}
+select.input-field option { background: var(--color-dolphin); color: var(--color-linen); }

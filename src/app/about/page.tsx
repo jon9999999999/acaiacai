@@ -15,40 +15,44 @@ export default function AboutPage() {
   useEffect(() => {
     if (!containerRef.current) return;
 
-    const sections = gsap.utils.toArray('.about-section');
-    sections.forEach((sec: any) => {
-      const content = sec.querySelector('.about-text-content');
-      const visual = sec.querySelector('.about-visual-content');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = gsap.context(() => {
+      const sections = gsap.utils.toArray<HTMLElement>('.about-section');
+      sections.forEach((sec) => {
+        const content = sec.querySelector('.about-text-content');
+        const visual = sec.querySelector('.about-visual-content');
 
-      if (content) {
-        gsap.fromTo(content,
-          { y: 50, opacity: 0 },
-          {
-            y: 0, opacity: 1, duration: 1,
-            scrollTrigger: {
-              trigger: sec,
-              start: "top 80%",
-              toggleActions: "play none none reverse"
+        if (content) {
+          gsap.fromTo(content,
+            { y: 50, opacity: 0 },
+            {
+              y: 0, opacity: 1, duration: 1,
+              scrollTrigger: {
+                trigger: sec,
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+              }
             }
-          }
-        );
-      }
+          );
+        }
 
-      if (visual) {
-        gsap.fromTo(visual,
-          { scale: 0.9, opacity: 0 },
-          {
-            scale: 1, opacity: 1, duration: 1.2,
-            scrollTrigger: {
-              trigger: sec,
-              start: "top 80%",
-              toggleActions: "play none none reverse"
+        if (visual) {
+          gsap.fromTo(visual,
+            { scale: 0.9, opacity: 0 },
+            {
+              scale: 1, opacity: 1, duration: 1.2,
+              scrollTrigger: {
+                trigger: sec,
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+              }
             }
-          }
-        );
-      }
-    });
+          );
+        }
+      });
 
+    }, containerRef);
+    return () => ctx.revert();
   }, []);
 
   return (
